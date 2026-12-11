@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-sunken: #fafbfc;
+  --border: #e3e6ea;
+  --border-strong: #d0d5dd;
+  --ink: #0b1220;
+  --ink-soft: #3a4150;
+  --muted: #667085;
+  --muted-light: #98a2b3;
+  --primary: #4338ca;
+  --primary-hover: #362fa3;
+  --primary-soft: #eef0fd;
+  --ring: rgba(67, 56, 202, 0.16);
+  --danger: #d92d20;
+  --danger-soft: #fef3f2;
+  --success: #17824e;
+  --success-soft: #ecfdf5;
+  --warning-soft: #fffaeb;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+* {
+  border-color: var(--border);
+}
+
+/* Editor canvas typography */
+.doc-prose {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.doc-prose h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 1.4em 0 0.5em;
+  letter-spacing: -0.01em;
+}
+.doc-prose h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin: 1.3em 0 0.5em;
+  letter-spacing: -0.01em;
+}
+.doc-prose h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 1.2em 0 0.4em;
+}
+.doc-prose p {
+  margin: 0.6em 0;
+}
+.doc-prose ul {
+  list-style: disc;
+  padding-left: 1.4em;
+  margin: 0.6em 0;
+}
+.doc-prose ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+  margin: 0.6em 0;
+}
+.doc-prose li {
+  margin: 0.2em 0;
+}
+.doc-prose:focus {
+  outline: none;
+}
+.doc-prose p.is-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--muted-light);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #doc-print-area,
+  #doc-print-area * {
+    visibility: visible;
+  }
+  #doc-print-area {
+    position: absolute;
+    inset: 0;
+  }
 }

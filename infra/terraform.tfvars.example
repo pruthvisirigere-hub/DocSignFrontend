@@ -1,0 +1,3 @@
+aws_region         = "us-east-1"
+project_name       = "docspace-frontend"
+github_repository  = "your-github-username/your-repo-name"
